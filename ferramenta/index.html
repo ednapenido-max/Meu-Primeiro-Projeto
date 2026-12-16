@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miau Pages – Criador de Páginas</title>
+<meta name="claude:search" content="Page builder tool with a playful 3D cat theme: three cartoon cats pass a yarn ball to each other in the header. Pick a template (long sales page or lightweight bridge page), fill in product links, copy, SEO, tracking and publishing settings, preview on desktop or mobile, then copy or download the HTML for WordPress or Elementor. Also known as a landing page generator or funnel page creator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff7ef; --card:#ffffff; --ink:#2b2238; --muted:#7a6f86; --line:#f0e3d6;
+  --orange:#ff8a3d; --orange-d:#e86f1f; --purple:#6c4cf1; --purple-l:#efeaff; --mint:#2fbf8f; --pink:#ff5d8f;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:'Fredoka',system-ui,sans-serif;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--purple)}
+
+/* ---------- header com gatos 3D ---------- */
+.hero{position:relative;height:300px;background:radial-gradient(120% 120% at 70% 0%,#ffe2c7 0%,#ffd0e0 45%,#e3dbff 100%);overflow:hidden;border-bottom:4px solid #fff}
+#cats{position:absolute;inset:0}
+#cats canvas{display:block;width:100%!important;height:100%!important;cursor:pointer}
+.hero .brand{position:absolute;left:28px;top:26px;z-index:2;pointer-events:none;max-width:420px}
+.hero .brand h1{font-size:44px;line-height:1;color:var(--ink);letter-spacing:-.5px}
+.hero .brand h1 span{color:var(--orange)}
+.hero .brand p{margin:8px 0 0;color:#5a4d69;font-weight:700;font-size:15px;background:#ffffffb3;display:inline-block;padding:4px 10px;border-radius:99px}
+.hero .hint{position:absolute;right:16px;bottom:12px;z-index:2;font-size:12.5px;color:#5a4d69;background:#ffffffb3;padding:4px 10px;border-radius:99px;pointer-events:none}
+.nogl .fallback{display:flex}
+.fallback{display:none;position:absolute;inset:0;align-items:flex-end;justify-content:center;gap:40px;font-size:64px;padding-bottom:30px}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:minmax(380px,500px) 1fr;gap:22px;padding:22px;max-width:1600px;margin:0 auto}
+.panel{min-width:0}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.steps button{border:0;background:#fff;border:2px solid var(--line);padding:8px 12px;border-radius:99px;font-weight:800;cursor:pointer;font-size:13px}
+.steps button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab{display:none}
+.tab.on{display:block}
+.box{background:var(--card);border-radius:var(--r);padding:18px;border:2px solid var(--line);margin-bottom:14px}
+.box h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.box .desc{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+label.f{display:block;margin:12px 0 0}
+label.f>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+label.f small{display:block;color:var(--muted);font-weight:600;font-size:12px;margin-top:3px}
+input[type=text],input[type=url],input[type=password],input[type=number],select,textarea{width:100%;border:2px solid var(--line);background:#fffdfb;border-radius:12px;padding:9px 11px;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--purple)}
+textarea{min-height:84px;resize:vertical;font-size:13.5px;line-height:1.45}
+input[type=color]{width:46px;height:36px;border:2px solid var(--line);border-radius:10px;padding:2px;background:#fff;cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.colors{display:flex;gap:16px;flex-wrap:wrap}
+.colors label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
+
+/* modelos */
+.models{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.model{position:relative;cursor:pointer;border:3px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:block}
+.model input{position:absolute;opacity:0;pointer-events:none}
+.model .thumb{height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.model .thumb img{max-height:110px;width:auto}
+.model .t{padding:10px 12px}
+.model b{font-family:'Fredoka';font-size:16px;display:block}
+.model small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block}
+.model:has(input:checked){border-color:var(--orange);box-shadow:0 6px 0 #ffcfa8}
+.model:has(input:focus-visible){outline:3px solid var(--purple)}
+.th-rob{background:linear-gradient(135deg,#0f2a20,#24513f)}
+.th-ck{background:linear-gradient(160deg,#0f2a20,#24513f)}
+.th-ck .mini{background:#fff;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.th-ck .mini img{max-height:62px}
+.th-ck .mini i{display:block;width:70px;height:10px;border-radius:4px;background:#f2b705}
+
+/* grupos de conteúdo */
+details.grp{background:#fff;border:2px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 14px}
+details.grp>summary{cursor:pointer;font-weight:800;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::after{content:"🐾";transition:transform .2s}
+details.grp[open]>summary::after{transform:rotate(30deg)}
+details.grp[open]{padding-bottom:14px}
+
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700;background:#fffdfb}
+.radios label:has(input:checked){border-color:var(--purple);background:var(--purple-l)}
+
+.btn{border:0;cursor:pointer;font-weight:800;border-radius:12px;padding:11px 16px;background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--orange-d);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--orange-d)}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn.pur{background:var(--purple);box-shadow:0 4px 0 #4b2fc4}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.note{background:#fff4e6;border:2px dashed #ffc58f;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
+.note.info{background:var(--purple-l);border-color:#c9bbff}
+.note.ok{background:#e6fbf3;border-color:#9fe3c8}
+.url{font-family:ui-monospace,Menlo,monospace;background:#2b2238;color:#ffe2c7;padding:10px 12px;border-radius:12px;word-break:break-all;font-size:13px;margin-top:10px}
+ol.how{padding-left:20px;margin:8px 0 0}
+ol.how li{margin-bottom:5px}
+.status{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+.sources a{display:block;font-size:12.5px;word-break:break-all}
+.proj{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:2px dashed var(--line)}
+.proj:first-child{border-top:0}
+.proj b{display:block}
+.proj small{color:var(--muted)}
+.proj .btn{padding:7px 12px;font-size:13px}
+
+/* preview */
+.preview{position:sticky;top:12px;align-self:start;min-width:0}
+.pv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.pv-bar h3{font-size:18px}
+.seg{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:99px;font-weight:800;cursor:pointer;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.frame{background:#fff;border-radius:var(--r);border:2px solid var(--line);overflow:hidden;height:calc(100vh - 110px);min-height:520px;display:flex;justify-content:center;background:repeating-linear-gradient(45deg,#fff7ef,#fff7ef 12px,#fff1e3 12px,#fff1e3 24px)}
+.frame iframe{border:0;width:100%;height:100%;background:#fff;transition:width .25s}
+.frame.mobile iframe{width:390px;border-left:2px solid var(--line);border-right:2px solid var(--line)}
+.pv-note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;opacity:0;transition:.25s;z-index:50;max-width:90vw;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+textarea#codigo{min-height:220px;font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#2b2238;color:#f6eaff;border-color:#2b2238}
+
+@media(max-width:1000px){
+  .app{grid-template-columns:1fr}
+  .preview{position:static}
+  .frame{height:640px}
+  .hero{height:240px}
+  .hero .brand h1{font-size:34px}
+}
+@media(max-width:520px){.row2,.row3,.models{grid-template-columns:1fr}.hero .hint{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div id="cats" aria-label="Três gatinhos 3D passando um novelo de lã entre si"></div>
+  <div class="fallback" aria-hidden="true">🐱 🧶 🐈 🐈‍⬛</div>
+  <div class="brand">
+    <h1>Miau <span>Pages</span></h1>
+    <p>Criador de páginas: escolha o modelo, preencha e publique 🐾</p>
+  </div>
+  <div class="hint">Clique num gatinho para ele receber o novelo</div>
+</header>
+
+<div class="app">
+  <div class="panel">
+    <nav class="steps" role="tablist">
+      <button role="tab" data-tab="t-modelo" aria-selected="true">1. Modelo</button>
+      <button role="tab" data-tab="t-links" aria-selected="false">2. Links</button>
+      <button role="tab" data-tab="t-conteudo" aria-selected="false">3. Conteúdo</button>
+      <button role="tab" data-tab="t-config" aria-selected="false">4. Configurações</button>
+      <button role="tab" data-tab="t-exportar" aria-selected="false">5. Publicar</button>
+      <button role="tab" data-tab="t-projetos" aria-selected="false">📁 Projetos</button>
+    </nav>
+
+    <!-- 1. MODELO -->
+    <section class="tab on" id="t-modelo" role="tabpanel">
+      <div class="box">
+        <h2>🐱 Escolha o modelo</h2>
+        <p class="desc">Os dois modelos que criamos são a base. Cada nova página parte de um deles.</p>
+        <div class="models">
+          <label class="model">
+            <input type="radio" name="modelo" id="model-robusta" value="robusta" checked>
+            <div class="thumb th-rob"><img src="assets/Hero-TSL-1147x1536.png" alt=""></div>
+            <div class="t"><b>Página Robusta</b><small>Página de vendas completa: história, ingredientes, depoimentos, kits, bônus, garantia e FAQ.</small></div>
+          </label>
+          <label class="model">
+            <input type="radio" name="modelo" id="model-cookies" value="cookies">
+            <div class="thumb th-ck"><div class="mini"><img src="assets/6-frascos-MOST-POPULAR-7-300x300.png" alt=""><i></i></div></div>
+            <div class="t"><b>Página de Cookies</b><small>Página leve de ponte: apresenta o produto, grava o cookie de origem e leva para a TSL.</small></div>
+          </label>
+        </div>
+      </div>
+      <div class="box">
+        <h2>🎨 Cores</h2>
+        <div class="colors">
+          <label><input type="color" id="f-corPrincipal"> Principal</label>
+          <label><input type="color" id="f-corDestaque"> Destaque</label>
+          <label><input type="color" id="f-corBotao"> Botão</label>
+        </div>
+        <div class="btns"><button class="btn sec" type="button" id="novo">🧶 Começar do exemplo (Rosedil)</button></div>
+      </div>
+    </section>
+
+    <!-- 2. LINKS -->
+    <section class="tab" id="t-links" role="tabpanel">
+      <div class="box">
+        <h2>🔗 Links do produto</h2>
+        <p class="desc">Informe o link de afiliado, a página do produtor/TSL, ou os dois.</p>
+        <label class="f"><span>Link de afiliado</span><input type="url" id="s-afiliado" placeholder="https://..."><small>Ex.: seu link DTC.</small></label>
+        <label class="f"><span>URL do produtor / TSL</span><input type="url" id="s-produtor" placeholder="https://..."><small>Página oficial do produtor ou link da TSL.</small></label>
+        <label class="f"><span>Nome do produto</span><input type="text" id="f-produto"></label>
+      </div>
+      <div class="box">
+        <h2>🎯 Para onde vão os botões</h2>
+        <label class="f"><span>Página Robusta</span>
+          <div class="radios">
+            <label><input type="radio" name="destRobusta" id="dr-afiliado" value="afiliado" checked> Link de afiliado</label>
+            <label><input type="radio" name="destRobusta" id="dr-produtor" value="produtor"> Produtor / TSL</label>
+          </div></label>
+        <label class="f"><span>Página de Cookies</span>
+          <div class="radios">
+            <label><input type="radio" name="destCookies" id="dc-afiliado" value="afiliado"> Link de afiliado</label>
+            <label><input type="radio" name="destCookies" id="dc-produtor" value="produtor" checked> Produtor / TSL</label>
+          </div></label>
+        <div class="url" id="destino-atual"></div>
+      </div>
+      <div class="box" id="ia-box" hidden>
+        <h2>✨ Gerar textos com IA</h2>
+        <p class="desc">O Claude pesquisa o produto na web a partir do nome e dos links acima e preenche os textos em inglês, com linguagem segura para anúncios. Ele <b>não abre</b> o link diretamente: pesquisa sobre o produto. Imagens, preços e kits continuam como estão.</p>
+        <div class="btns"><button class="btn pur" type="button" id="ia-go">✨ Gerar textos (substitui os atuais)</button></div>
+        <div class="status" id="ia-status" aria-live="polite"></div>
+        <div class="sources" id="ia-sources"></div>
+      </div>
+    </section>
+
+    <!-- 3. CONTEÚDO -->
+    <section class="tab" id="t-conteudo" role="tabpanel">
+      <div class="note info" style="margin:0 0 12px">Listas: <b>uma linha por item</b>, colunas separadas por <b>|</b>. Use <b>*palavra*</b> para destacar e <b>**texto**</b> para negrito.</div>
+      <div id="campos"></div>
+    </section>
+
+    <!-- 4. CONFIGURAÇÕES -->
+    <section class="tab" id="t-config" role="tabpanel">
+      <div class="box">
+        <h2>🌐 Endereço e visibilidade</h2>
+        <label class="f"><span>Site onde vai postar</span><input type="url" id="s-dominio" placeholder="https://seusite.com"><small>Domínio do WordPress ou da Hostinger.</small></label>
+        <label class="f"><span>Slug (final do endereço)</span><input type="text" id="s-slug" placeholder="rosedil-hair-support"><small>Só letras minúsculas, números e hífen.</small></label>
+        <div class="url" id="url-final"></div>
+        <label class="f"><span>Visibilidade</span>
+          <div class="radios">
+            <label><input type="radio" name="visib" id="v-publico" value="publico" checked> Pública (Google indexa)</label>
+            <label><input type="radio" name="visib" id="v-privado" value="privado"> Oculta (noindex)</label>
+            <label><input type="radio" name="visib" id="v-rascunho" value="rascunho"> Rascunho</label>
+          </div></label>
+        <label class="f"><span>Formato do HTML</span>
+          <div class="radios">
+            <label><input type="radio" name="formato" id="fmt-html" value="html" checked> HTML completo</label>
+            <label><input type="radio" name="formato" id="fmt-wp" value="wordpress"> WordPress</label>
+            <label><input type="radio" name="formato" id="fmt-el" value="elementor"> Elementor</label>
+          </div></label>
+      </div>
+      <div class="box">
+        <h2>🔎 SEO e Search Console</h2>
+        <label class="f"><span>Título da página (SEO)</span><input type="text" id="s-tituloSeo" placeholder="Rosedil – Hair Support Supplement"></label>
+        <label class="f"><span>Descrição (SEO)</span><textarea id="s-descricaoSeo" style="min-height:60px"></textarea></label>
+        <label class="f"><span>Google Search Console</span><input type="text" id="s-searchConsole" placeholder='código de verificação ou <meta name="google-site-verification" ...>'><small>Cole o código ou a meta tag inteira.</small></label>
+      </div>
+      <div class="box">
+        <h2>📈 Rastreamento</h2>
+        <label class="f"><span>Tag do Google (GA4, Google Ads ou GTM)</span><input type="text" id="s-googleTag" placeholder="G-XXXXXXX, AW-XXXXXXX, GTM-XXXXXX ou o script inteiro"></label>
+        <label class="f"><span>Script de rastreamento – antes de &lt;/head&gt;</span><textarea id="s-scriptHead" placeholder="Pixel do Meta, TikTok, Clarity..."></textarea></label>
+        <label class="f"><span>Script de rastreamento – antes de &lt;/body&gt;</span><textarea id="s-scriptBody" placeholder="Scripts de conversão, chat..."></textarea></label>
+        <p class="note">Os scripts entram exatamente como você colar e <b>não rodam na pré-visualização</b>, só na página publicada.</p>
+      </div>
+      <div class="box">
+        <h2>🔑 Chaves de API</h2>
+        <p class="desc">Google Ads, Hostinger e WordPress.</p>
+        <label class="f"><span>Google Ads – Developer token / API key</span><input type="password" id="apikey-googleads" autocomplete="off"></label>
+        <label class="f"><span>Hostinger – Token da API</span><input type="password" id="apikey-hostinger" autocomplete="off"><small>hPanel → Perfil → API.</small></label>
+        <div class="row2">
+          <label class="f"><span>WordPress – usuário</span><input type="text" id="s-wpUser" autocomplete="off"></label>
+          <label class="f"><span>WordPress – senha de aplicativo</span><input type="password" id="apikey-wordpress" autocomplete="off"></label>
+        </div>
+        <label class="f"><span>Token do servidor (Vercel)</span><input type="password" id="apikey-servidor" autocomplete="off"><small>O mesmo valor da variável PUBLISH_TOKEN configurada na Vercel.</small></label>
+        <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="s-lembrarChaves"> <span style="margin:0">Lembrar as chaves neste navegador</span></label>
+        <p class="note">As chaves nunca são salvas nos projetos nem incluídas no HTML. A <b>publicação direta</b> funciona quando a ferramenta é aberta pelo seu endereço na Vercel: publica na própria Vercel ou no WordPress (site = “Site onde vai postar”). Dentro do Claude, use “Copiar” ou “Baixar”. A chave da Hostinger fica guardada, mas a API da Hostinger não permite enviar páginas para a hospedagem.</p>
+      </div>
+    </section>
+
+    <!-- 5. PUBLICAR -->
+    <section class="tab" id="t-exportar" role="tabpanel">
+      <div class="box">
+        <h2>🚀 Publicar</h2>
+        <div class="url" id="url-final-2"></div>
+        <div class="btns">
+          <button class="btn" type="button" id="copiar">📋 Copiar código</button>
+          <button class="btn pur" type="button" id="baixar" hidden>⬇️ Baixar .html</button>
+          <button class="btn sec" type="button" id="salvar2">💾 Salvar projeto</button>
+        </div>
+        <div class="status" id="exp-status" aria-live="polite"></div>
+        <div id="passos"></div>
+      </div>
+      <div class="box" id="direto">
+        <h2>⚡ Publicar direto</h2>
+        <p class="desc" id="srv-status">Verificando o servidor…</p>
+        <div id="srv-on" hidden>
+          <div class="radios">
+            <label><input type="radio" name="alvo" id="alvo-vercel" value="vercel" checked> Vercel (este servidor)</label>
+            <label><input type="radio" name="alvo" id="alvo-wp" value="wordpress"> WordPress</label>
+          </div>
+          <div class="btns">
+            <button class="btn" type="button" id="pub-go">🚀 Publicar agora</button>
+            <button class="btn sec" type="button" id="pub-del">Tirar do ar (Vercel)</button>
+          </div>
+          <div class="status" id="pub-status" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2>🧾 Código gerado</h2>
+        <textarea id="codigo" readonly spellcheck="false" aria-label="Código HTML gerado"></textarea>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="tab" id="t-projetos" role="tabpanel">
+      <div class="box">
+        <h2>📁 Projetos salvos</h2>
+        <p class="desc">Cada página fica salva com o slug como nome. Salva tudo, menos as chaves de API.</p>
+        <div class="btns"><button class="btn" type="button" id="salvar">💾 Salvar projeto atual</button></div>
+        <div class="status" id="proj-status" aria-live="polite"></div>
+        <div id="lista"></div>
+      </div>
+      <div class="box" id="no-ar" hidden>
+        <h2>🌍 No ar na Vercel</h2>
+        <div class="btns"><button class="btn sec" type="button" id="no-ar-load">Atualizar lista</button></div>
+        <div class="status" id="no-ar-status" aria-live="polite"></div>
+        <div id="no-ar-lista"></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="preview">
+    <div class="pv-bar">
+      <h3>👀 Pré-visualização</h3>
+      <div class="seg" role="group" aria-label="Tamanho da tela">
+        <button type="button" id="pv-desk" aria-pressed="true">💻 Computador</button>
+        <button type="button" id="pv-mob" aria-pressed="false">📱 Celular</button>
+      </div>
+    </div>
+    <div class="frame" id="frame"><iframe id="pv" title="Pré-visualização da página" sandbox="allow-scripts"></iframe></div>
+    <p class="pv-note">Imagens de sites externos só aparecem na página publicada. Os botões não saem da pré-visualização: ao clicar, mostram para onde levam.</p>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="templates.js"></script>
+<script>
+(function () {
+  "use strict";
+  var L = window.LPX, D = L.DEFAULTS;
+  var $ = function (id) { return document.getElementById(id); };
+  var DRAFT_KEY = "miau_draft_v1", KEYS_KEY = "miau_keys_v1";
+  var DEF_SETTINGS = {
+    "s-afiliado": "https://myrosedil.com/home/?pe_vid=bd15bd2f-4bd5-435f-b86d-ff317712adcc",
+    "s-produtor": "https://mwebsignalhq.com/14202/150/2/?",
+    "s-dominio": "", "s-slug": "rosedil",
+    "s-tituloSeo": "Rosedil – Nutritional Support for Fuller-Looking Hair",
+    "s-descricaoSeo": "Rosedil is a hair-support dietary supplement with Biotin, Vitamins C, B3, B5, B6, Zinc and Horsetail. Made in the USA. 60-day money-back guarantee.",
+    "s-searchConsole": "", "s-googleTag": "", "s-scriptHead": "", "s-scriptBody": "", "s-wpUser": ""
+  };
+  var RADIOS = { modelo: "robusta", destRobusta: "afiliado", destCookies: "produtor", visib: "publico", formato: "html" };
+
+  /* ---------- campos de conteúdo ---------- */
+  var SCHEMA = [
+    { t: "Topo da página", m: "robusta", f: [
+      ["barraTopo", "Barra de aviso (topo)", "t"],
+      ["headline", "Headline", "t", "Use *palavra* para destacar em dourado."],
+      ["subheadline", "Subheadline", "a"],
+      ["bulletsTopo", "Benefícios (um por linha)", "a"],
+      ["textoBotao", "Texto do botão principal", "t"],
+      ["notaTopo", "Nota abaixo do botão", "t"],
+      ["imagemHero", "Imagem principal (URL)", "u"],
+      ["selos", "Selos: URL da imagem | texto alternativo", "a"],
+      ["provas", "Faixa de números: valor | legenda", "a"]] },
+    { t: "História (problema)", m: "robusta", f: [
+      ["historiaChamada", "Chamada pequena", "t"],
+      ["historiaTitulo", "Título", "t"],
+      ["historiaTexto", "Texto", "a", "Parágrafos separados por linha em branco. Comece com > para virar citação."]] },
+    { t: "Como funciona", m: "robusta", f: [
+      ["mecanismoTitulo", "Título", "t"], ["mecanismoLead", "Introdução", "a"],
+      ["mecanismo", "Cartões: título | texto", "a"]] },
+    { t: "Produto e rótulo", m: "robusta", f: [
+      ["produtoTitulo", "Título", "t"], ["produtoTexto", "Texto", "a"],
+      ["produtoBullets", "Lista (um por linha)", "a"], ["imagemRotulo", "Imagem do rótulo (URL)", "u"]] },
+    { t: "Ingredientes", m: "robusta", f: [
+      ["ingredientesTitulo", "Título", "t"], ["ingredientesLead", "Introdução", "t"],
+      ["ingredientes", "Ingrediente | dose | %VD | função | imagem (opcional)", "a"],
+      ["outrosIngredientes", "Outros ingredientes / observação", "a"]] },
+    { t: "Modo de uso", m: "robusta", f: [
+      ["comoUsarTitulo", "Título", "t"], ["comoUsarLead", "Introdução", "t"],
+      ["comoUsar", "Passos: título | texto", "a"], ["linhaTempo", "Linha do tempo: período | texto", "a"]] },
+    { t: "Depoimentos", m: "robusta", f: [
+      ["depoimentosTitulo", "Título", "t"],
+      ["depoimentos", "Nome | cidade | depoimento", "a", "Use só depoimentos reais e verificáveis."]] },
+    { t: "Comparativo", m: "robusta", f: [
+      ["comparativoColunas", "Colunas: produto | concorrente | outro", "t"],
+      ["comparativo", "Linhas: critério | produto | concorrente | outro", "a", "Deixe vazio para esconder a seção."]] },
+    { t: "Oferta (kits)", m: "robusta", f: [
+      ["ofertaTitulo", "Título", "t"], ["ofertaLead", "Introdução", "a"], ["seloDestaque", "Selo do kit em destaque", "t"],
+      ["kits", "Nome | suprimento | preço/frasco | total | total antigo | economia | frete | vantagens (separe com ;) | imagem | destaque (sim/não)", "a"]] },
+    { t: "Bônus", m: "robusta", f: [
+      ["bonusTitulo", "Título", "t"], ["bonus", "Valor | título | descrição | imagem", "a"]] },
+    { t: "Garantia e suporte", m: "robusta", f: [
+      ["garantiaDias", "Dias de garantia", "n"], ["garantiaTexto", "Texto da garantia", "a"], ["suporte", "Contato de suporte", "t"]] },
+    { t: "Perguntas frequentes", m: "robusta", f: [["faq", "Pergunta | resposta", "a"]] },
+    { t: "Final e rodapé", m: "robusta", f: [
+      ["finalTitulo", "Título final", "t"], ["finalLead", "Texto final", "t"],
+      ["rodape", "Rodapé e avisos legais", "a", "Parágrafos separados por linha em branco."]] },
+    { t: "Página de Cookies", m: "cookies", f: [
+      ["cHeadline", "Headline", "t", "Use *palavra* para destacar."], ["cSub", "Subheadline", "a"],
+      ["cImagem", "Imagem do produto (URL)", "u"], ["cBullets", "Benefícios (um por linha)", "a"],
+      ["cBotao", "Texto do botão", "t"], ["cNota", "Nota abaixo do botão", "t"],
+      ["selos", "Selos: URL da imagem | texto alternativo", "a"],
+      ["cCookieTexto", "Aviso de cookie", "a"],
+      ["cAutoSegundos", "Avançar sozinho após (segundos, 0 = só no clique)", "n"],
+      ["cRodape", "Rodapé (aviso FDA e divulgação de afiliado)", "a"]] }
+  ];
+
+  // monta os campos
+  (function buildFields() {
+    var host = $("campos"), made = {};
+    SCHEMA.forEach(function (g, gi) {
+      var det = document.createElement("details");
+      det.className = "grp"; det.dataset.model = g.m; if (gi === 0 || g.m === "cookies") det.open = true;
+      var sum = document.createElement("summary"); sum.textContent = g.t; det.appendChild(sum);
+      g.f.forEach(function (fd) {
+        var key = fd[0], id = "f-" + key;
+        var lab = document.createElement("label"); lab.className = "f";
+        var sp = document.createElement("span"); sp.textContent = fd[1]; lab.appendChild(sp);
+        var el;
+        if (made[key]) { // mesmo campo em dois grupos (selos): espelho
+          el = document.createElement("textarea"); el.dataset.mirror = id; el.id = id + "-m" + gi;
+        } else if (fd[2] === "a") { el = document.createElement("textarea"); el.id = id; }
+        else { el = document.createElement("input"); el.type = fd[2] === "n" ? "number" : (fd[2] === "u" ? "url" : "text"); el.id = id; if (fd[2] === "n") el.min = "0"; }
+        made[key] = true;
+        lab.appendChild(el);
+        if (fd[3]) { var sm = document.createElement("small"); sm.textContent = fd[3]; lab.appendChild(sm); }
+        det.appendChild(lab);
+      });
+      host.appendChild(det);
+    });
+  })();
+
+  var ALL_KEYS = Object.keys(D);
+
+  /* ---------- leitura e escrita do formulário ---------- */
+  function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : RADIOS[name]; }
+  function setRadio(name, v) { var r = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (r) r.checked = true; }
+  function getData() { var d = {}; ALL_KEYS.forEach(function (k) { var el = $("f-" + k); d[k] = el ? el.value : D[k]; }); return d; }
+  function getSettings() {
+    var s = {}; Object.keys(DEF_SETTINGS).forEach(function (k) { s[k.slice(2)] = $(k).value; });
+    Object.keys(RADIOS).forEach(function (n) { s[n] = radio(n); });
+    return s;
+  }
+  function setAll(data, settings) {
+    ALL_KEYS.forEach(function (k) { var el = $("f-" + k); if (el && data && data[k] != null) el.value = data[k]; });
+    syncMirrors(true);
+    if (settings) {
+      Object.keys(DEF_SETTINGS).forEach(function (k) { var v = settings[k.slice(2)]; if (v == null) v = settings[k]; if (v != null) $(k).value = v; });
+      Object.keys(RADIOS).forEach(function (n) { if (settings[n]) setRadio(n, settings[n]); });
+    }
+  }
+  // campos espelhados (selos aparece nos dois modelos)
+  function syncMirrors(fromMain, src) {
+    document.querySelectorAll("[data-mirror]").forEach(function (m) {
+      var main = $(m.dataset.mirror);
+      if (src === m) main.value = m.value; else m.value = main.value;
+    });
+  }
+
+  /* ---------- utilidades ---------- */
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("on"); }, 2600); }
+  function slugify(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80); }
+  function domain(s) { s = String(s || "").trim(); if (!s) return ""; if (!/^https?:\/\//i.test(s)) s = "https://" + s; return s.replace(/\/+$/, ""); }
+  var SERVER = false;
+  function finalUrl(s) { var dm = domain(s.dominio) || (SERVER ? location.origin : ""), sl = slugify(s.slug); if (!dm) return ""; return dm + "/" + (sl ? sl + "/" : ""); }
+  function dest(s, model) {
+    var which = model === "cookies" ? s.destCookies : s.destRobusta;
+    var a = s.afiliado.trim(), p = s.produtor.trim();
+    return (which === "produtor" ? (p || a) : (a || p)) || "#";
+  }
+  function stripScripts(html) { return String(html || "").trim(); }
+
+  // tag do Google a partir de ID ou script colado
+  function googleTag(v) {
+    v = String(v || "").trim(); if (!v) return { head: "", body: "" };
+    if (v.charAt(0) === "<") return { head: v, body: "" };
+    if (/^GTM-[A-Z0-9]+$/i.test(v)) {
+      var id = v.toUpperCase();
+      return {
+        head: "\x3C!-- Google Tag Manager -->\n\x3Cscript>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" + id + "');<\/script>",
+        body: '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' + id + '" height="0" width="0" style="display:none;visibility:hidden"></iframe><\/noscript>'
+      };
+    }
+    if (/^(G|AW|GT|DC)-[A-Z0-9-]+$/i.test(v)) {
+      var gid = v.toUpperCase();
+      return { head: '\x3C!-- Google tag -->\n\x3Cscript async src="https://www.googletagmanager.com/gtag/js?id=' + gid + '"><\/script>\n\x3Cscript>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'' + gid + '\');<\/script>', body: "" };
+    }
+    return { head: "\x3C!-- Tag do Google não reconhecida: " + L.esc(v).replace(/--/g, "") + " -->", body: "" };
+  }
+  function searchConsole(v) {
+    v = String(v || "").trim(); if (!v) return "";
+    if (/^<meta/i.test(v)) return v;
+    return '<meta name="google-site-verification" content="' + L.esc(v) + '">';
+  }
+
+  /* imagens: na pré-visualização usa as cópias locais (sites externos ficam bloqueados aqui) */
+  var LOCAL = ["Hero-TSL-1147x1536.png", "6-frascos-MOST-POPULAR-7-1024x1024.png", "6-frascos-MOST-POPULAR-7-300x300.png", "3-frascos-FREE-SHIPING-7-1024x1024.png", "2-frascos-5-1024x1024.png", "Captura-de-Tela-2026-09-14-as-10.33.13-1024x410.png", "C-768x768.jpeg", "B3-768x768.jpeg", "B5-768x768.jpeg", "Biotin-768x768.jpeg", "Zinc-768x768.jpeg", "Mokup_capa_de_livro_-_eBook_30-Day_Healthy_Healthy_Hair-768x858.png", "mokup_de_livro-2-768x858.png", "gmp-1-1.png", "fda-1-1.png", "usa-1.png", "gmo-1-1.png"];
+  function localImg(u) {
+    u = String(u || "").trim();
+    if (u.indexOf(L.IMG_BASE) === 0) { var f = u.slice(L.IMG_BASE.length); if (LOCAL.indexOf(f) >= 0) return new URL("assets/" + f, location.href).href; }
+    return u;
+  }
+
+  /* ---------- geração do HTML ---------- */
+  function build(mode, fmt) {
+    var d = getData(), s = getSettings(), model = s.modelo;
+    if (fmt) s.formato = fmt;
+    var out = L.models[model](d, { dest: dest(s, model), img: mode === "preview" ? localImg : function (u) { return String(u || "").trim(); } });
+    var title = s.tituloSeo || d.produto || "Page";
+    var robots = s.visib === "publico" ? "index, follow" : "noindex, nofollow";
+    var url = finalUrl(s);
+    var gt = mode === "preview" ? { head: "", body: "" } : googleTag(s.googleTag);
+    var fonts = out.fonts ? '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="' + out.fonts + '" rel="stylesheet">\n' : "";
+    var style = "<style>\n" + out.css + "\n</style>\n";
+    var main = '<div class="lpx">\n' + out.body + (out.js ? "\n\x3Cscript>" + out.js + "<\/script>" : "") + "\n</div>\n";
+    var head = mode === "preview" ? "" : stripScripts(s.scriptHead);
+    var tail = mode === "preview" ? "" : stripScripts(s.scriptBody);
+
+    if (mode === "preview" || s.formato === "html") {
+      var guard = mode === "preview" ? "\x3Cscript>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(/^https?:/i.test(h)){e.preventDefault();parent.postMessage({miauLink:a.href},'*');}},true);<\/script>\n" : "";
+      return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
+        "<title>" + L.esc(title) + "</title>\n" +
+        (s.descricaoSeo ? '<meta name="description" content="' + L.esc(s.descricaoSeo) + '">\n' : "") +
+        '<meta name="robots" content="' + robots + '">\n' +
+        (url && mode !== "preview" ? '<link rel="canonical" href="' + L.esc(url) + '">\n' : "") +
+        (mode === "preview" ? "" : searchConsole(s.searchConsole) + "\n") +
+        (gt.head ? gt.head + "\n" : "") + (head ? head + "\n" : "") +
+        fonts + style + "<style>html,body{margin:0}</style>\n" + guard +
+        "</head>\n<body>\n" + (gt.body ? gt.body + "\n" : "") + main + (tail ? tail + "\n" : "") + "</body>\n</html>\n";
+    }
+    // WordPress / Elementor: trecho para colar dentro da página
+    var where = s.formato === "elementor" ? "widget HTML do Elementor (layout Elementor Canvas)" : "bloco HTML personalizado do WordPress (modelo de página em largura total)";
+    return "\x3C!-- Miau Pages · cole no " + where + " -->\n" +
+      "\x3C!-- Título SEO: " + L.esc(title).replace(/--/g, "") + " · Visibilidade: " + s.visib + " -->\n" +
+      fonts + style + main +
+      (gt.head ? gt.head + "\n" : "") + (gt.body ? gt.body + "\n" : "") +
+      (head ? head + "\n" : "") + (tail ? tail + "\n" : "");
+  }
+
+  /* ---------- instruções de publicação ---------- */
+  function steps(s) {
+    var url = finalUrl(s), sl = slugify(s.slug) || "sua-pagina";
+    var vis = { publico: "Pública", privado: "Pública, mas com noindex (já vai no código)", rascunho: "Rascunho" }[s.visib];
+    var wpVis = { publico: "Público → Publicar", privado: "Publicar (o código já tem noindex)", rascunho: "Salvar rascunho" }[s.visib];
+    var li = [];
+    if (s.formato === "html") {
+      li = ["Na Hostinger, abra <b>Gerenciador de Arquivos</b> → <b>public_html</b>.",
+        "Crie a pasta <b>" + L.esc(sl) + "</b>.",
+        "Dentro dela, crie <b>index.html</b> e cole o código (ou envie o arquivo baixado com esse nome).",
+        "Salve. A página fica em: <b>" + L.esc(url || "https://seusite.com/" + sl + "/") + "</b>"];
+    } else if (s.formato === "wordpress") {
+      li = ["No WordPress: <b>Páginas → Adicionar nova</b>.",
+        "Em <b>Link permanente</b>, use o slug <b>" + L.esc(sl) + "</b>.",
+        "Escolha o modelo <b>Largura total / Sem cabeçalho</b> (se o tema oferecer).",
+        "Adicione um bloco <b>HTML personalizado</b> e cole o código.",
+        "Visibilidade: <b>" + wpVis + "</b>.",
+        s.searchConsole ? "A meta do Search Console precisa ir no &lt;head&gt; do site: use o plugin <b>WPCode</b> (Header) ou o <b>Site Kit</b>." : "Search Console: verifique o site uma vez pelo plugin <b>Site Kit</b> ou <b>WPCode</b>."];
+    } else {
+      li = ["No WordPress: <b>Páginas → Adicionar nova</b>, slug <b>" + L.esc(sl) + "</b>.",
+        "Clique em <b>Editar com Elementor</b>.",
+        "Na engrenagem, mude o layout para <b>Elementor Canvas</b>.",
+        "Arraste o widget <b>HTML</b> e cole o código.",
+        "Publicar com visibilidade: <b>" + wpVis + "</b>.",
+        "Search Console: coloque a meta no cabeçalho do site pelo <b>WPCode</b> ou <b>Site Kit</b>."];
+    }
+    return '<p style="margin:12px 0 0;font-weight:800">Passo a passo (' + vis + "):</p><ol class=\"how\">" + li.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>";
+  }
+
+  /* ---------- render ---------- */
+  var pv = $("pv"), timer = null;
+  function render() {
+    var s = getSettings();
+    document.querySelectorAll("details.grp").forEach(function (g) { g.hidden = g.dataset.model !== s.modelo; });
+    var url = finalUrl(s);
+    var txt = url ? "🌐 " + url : "🌐 Informe o site e o slug para ver o endereço final";
+    $("url-final").textContent = txt; $("url-final-2").textContent = txt;
+    $("destino-atual").textContent = "🎯 Botões da " + (s.modelo === "cookies" ? "Página de Cookies" : "Página Robusta") + " → " + dest(s, s.modelo);
+    $("passos").innerHTML = steps(s);
+    $("codigo").value = build("export");
+    var html = build("preview");
+    var y = 0; try { y = pv.contentWindow && pv.contentWindow.scrollY || 0; } catch (e) {}
+    pv.srcdoc = html;
+    pv.onload = function () { try { pv.contentWindow.scrollTo(0, y); } catch (e) {} };
+  }
+  function schedule() { clearTimeout(timer); timer = setTimeout(function () { render(); saveDraft(); }, 350); }
+
+  /* ---------- rascunho e chaves (só neste navegador) ---------- */
+  function saveDraft() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ data: getData(), settings: getSettings() })); } catch (e) {}
+    try {
+      if ($("s-lembrarChaves").checked) localStorage.setItem(KEYS_KEY, JSON.stringify({ g: $("apikey-googleads").value, h: $("apikey-hostinger").value, w: $("apikey-wordpress").value, s: $("apikey-servidor").value }));
+      else localStorage.removeItem(KEYS_KEY);
+    } catch (e) {}
+  }
+  function loadDraft() {
+    setAll(D, DEF_SETTINGS);
+    try { var r = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); if (r) setAll(r.data, r.settings); } catch (e) {}
+    try { var k = JSON.parse(localStorage.getItem(KEYS_KEY) || "null"); if (k) { $("apikey-googleads").value = k.g || ""; $("apikey-hostinger").value = k.h || ""; $("apikey-wordpress").value = k.w || ""; $("apikey-servidor").value = k.s || ""; $("s-lembrarChaves").checked = true; } } catch (e) {}
+  }
+
+  /* ---------- eventos ---------- */
+  document.addEventListener("input", function (e) {
+    if (e.target.dataset && e.target.dataset.mirror) syncMirrors(false, e.target);
+    else if (e.target.id === "f-selos") syncMirrors(true);
+    schedule();
+  });
+  document.addEventListener("change", schedule);
+  $("s-slug").addEventListener("blur", function () { this.value = slugify(this.value); schedule(); });
+
+  document.querySelectorAll(".steps button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".steps button").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("on", t.id === b.dataset.tab); });
+    });
+  });
+
+  $("pv-desk").onclick = function () { $("frame").classList.remove("mobile"); this.setAttribute("aria-pressed", "true"); $("pv-mob").setAttribute("aria-pressed", "false"); };
+  $("pv-mob").onclick = function () { $("frame").classList.add("mobile"); this.setAttribute("aria-pressed", "true"); $("pv-desk").setAttribute("aria-pressed", "false"); };
+  window.addEventListener("message", function (e) { if (e.source === pv.contentWindow && e.data && e.data.miauLink) toast("🐾 Este botão leva para: " + e.data.miauLink); });
+
+  $("novo").onclick = function () {
+    if (this.dataset.armed !== "1") { this.dataset.armed = "1"; this.textContent = "Clique de novo para confirmar (apaga o que está no formulário)"; var b = this; setTimeout(function () { b.dataset.armed = ""; b.textContent = "🧶 Começar do exemplo (Rosedil)"; }, 4000); return; }
+    this.dataset.armed = ""; this.textContent = "🧶 Começar do exemplo (Rosedil)";
+    setAll(D, DEF_SETTINGS); render(); saveDraft(); toast("Formulário voltou para o exemplo Rosedil");
+  };
+
+  $("copiar").onclick = function () {
+    var code = $("codigo").value;
+    var done = function () { toast("📋 Código copiado!"); };
+    try {
+      navigator.clipboard.writeText(code).then(done, function () { fallbackCopy(); });
+    } catch (e) { fallbackCopy(); }
+    function fallbackCopy() { var t = $("codigo"); t.focus(); t.select(); try { document.execCommand("copy"); done(); } catch (e) { toast("Selecionei o código: use Ctrl+C"); } }
+  };
+
+  /* ---------- recursos do Claude (download, projetos, IA) ---------- */
+  var cl = window.claude && window.claude.use ? window.claude : null;
+  var projects = null;
+
+  if (cl) {
+    cl.use("downloads").then(function (dl) {
+      if (!dl) return;
+      var b = $("baixar"); b.hidden = false;
+      b.onclick = function () {
+        var s = getSettings(), name = (slugify(s.slug) || "pagina") + (s.formato === "html" ? ".html" : "-" + s.formato + ".html");
+        dl.save({ filename: name, data: $("codigo").value }).then(function () { $("exp-status").textContent = "⬇️ Arquivo " + name + " baixado."; },
+          function (err) { $("exp-status").textContent = "O download não foi concluído" + (err && err.message ? ": " + err.message : "") + ". Use Copiar."; });
+      };
+    }, function () {});
+  }
+
+  function projStatus(t) { $("proj-status").textContent = t; }
+  function renderProjects(docs) {
+    var host = $("lista"); host.textContent = "";
+    if (!docs.length) { var p = document.createElement("p"); p.className = "desc"; p.textContent = "Nenhum projeto salvo ainda."; host.appendChild(p); return; }
+    docs.sort(function (a, b) { return (b.data().updated || 0) - (a.data().updated || 0); }).forEach(function (doc) {
+      var v = doc.data(), row = document.createElement("div"); row.className = "proj";
+      var info = document.createElement("div"), b = document.createElement("b"), sm = document.createElement("small");
+      b.textContent = (v.data && v.data.produto ? v.data.produto + " · " : "") + (v.slug || doc.id);
+      sm.textContent = (v.model === "cookies" ? "Página de Cookies" : "Página Robusta") + " · " + new Date(v.updated || 0).toLocaleString("pt-BR");
+      info.appendChild(b); info.appendChild(sm);
+      var act = document.createElement("div"); act.style.display = "flex"; act.style.gap = "6px";
+      var open = document.createElement("button"); open.className = "btn sec"; open.type = "button"; open.textContent = "Abrir";
+      open.onclick = function () { setAll(v.data || {}, v.settings || {}); render(); saveDraft(); toast("📂 Projeto " + (v.slug || doc.id) + " aberto"); };
+      var del = document.createElement("button"); del.className = "btn sec"; del.type = "button"; del.textContent = "Excluir";
+      del.onclick = function () {
+        if (del.dataset.armed !== "1") { del.dataset.armed = "1"; del.textContent = "Confirmar"; setTimeout(function () { del.dataset.armed = ""; del.textContent = "Excluir"; }, 3500); return; }
+        projects.doc(doc.id).delete().then(function () { toast("Projeto excluído"); }, function (e) { projStatus("Não consegui excluir: " + (e && e.message || e)); });
+      };
+      act.appendChild(open); act.appendChild(del); row.appendChild(info); row.appendChild(act); host.appendChild(row);
+    });
+  }
+  function saveProject() {
+    if (!projects) { projStatus("Projetos indisponíveis aqui. O rascunho continua salvo neste navegador."); toast("Projetos indisponíveis aqui"); return; }
+    var s = getSettings(), sl = slugify(s.slug);
+    if (!sl) { toast("Preencha o slug em Configurações"); return; }
+    var settings = {}; Object.keys(s).forEach(function (k) { settings[k] = s[k]; });
+    projects.doc(sl).set({ slug: sl, model: s.modelo, data: getData(), settings: settings, updated: Date.now() })
+      .then(function () { toast("💾 Projeto " + sl + " salvo"); projStatus(""); }, function (e) { projStatus("Não consegui salvar: " + (e && e.message || e)); });
+  }
+  $("salvar").onclick = saveProject; $("salvar2").onclick = saveProject;
+
+  if (cl) {
+    projStatus("Carregando projetos…");
+    Promise.all([cl.use("db"), cl.use("user")]).then(function (r) {
+      var db = r[0], user = r[1];
+      if (!db || !user) { projStatus("Projetos indisponíveis aqui. O rascunho fica salvo neste navegador."); return; }
+      return user.id().then(function (id) {
+        projects = db.collection("data/users/" + id + "/lists/projects");
+        var to = setTimeout(function () { projStatus("Os projetos estão demorando para carregar…"); }, 10000);
+        projects.onSnapshot(function (snap) { clearTimeout(to); projStatus(""); renderProjects(snap.docs || []); },
+          function (e) { clearTimeout(to); projStatus("Não consegui carregar os projetos: " + (e && e.message || e)); });
+      });
+    }).catch(function (e) { projStatus("Projetos indisponíveis: " + (e && e.message || e)); });
+  } else {
+    projStatus("Projetos ficam disponíveis quando a ferramenta é aberta no Claude. O rascunho fica salvo neste navegador.");
+  }
+
+  // IA: gera textos pesquisando o produto
+  var AI_KEYS = ["produto", "textoBotao", "barraTopo", "headline", "subheadline", "bulletsTopo", "notaTopo", "provas", "historiaChamada", "historiaTitulo", "historiaTexto", "mecanismoTitulo", "mecanismoLead", "mecanismo", "produtoTitulo", "produtoTexto", "produtoBullets", "ingredientesTitulo", "ingredientesLead", "ingredientes", "outrosIngredientes", "comoUsarTitulo", "comoUsarLead", "comoUsar", "linhaTempo", "depoimentosTitulo", "depoimentos", "comparativoColunas", "comparativo", "ofertaTitulo", "ofertaLead", "garantiaDias", "garantiaTexto", "suporte", "faq", "finalTitulo", "finalLead", "rodape", "cHeadline", "cSub", "cBullets", "cBotao", "cNota", "cRodape"];
+  if (cl) {
+    cl.use("sample").then(function (sample) {
+      if (!sample) return;
+      return (sample.limits ? sample.limits() : Promise.resolve({})).then(function (lim) {
+        $("ia-box").hidden = false;
+        var web = !!(lim && lim.webSearch);
+        if (!web) $("ia-status").textContent = "Pesquisa na web indisponível aqui: o Claude vai escrever só com o que já sabe sobre o produto.";
+        var busy = false;
+        $("ia-go").onclick = function () {
+          if (busy) return;
+          var s = getSettings(), name = $("f-produto").value.trim();
+          if (!name && !s.produtor && !s.afiliado) { $("ia-status").textContent = "Informe o nome do produto ou um link."; return; }
+          busy = true; this.disabled = true; $("ia-status").textContent = "🐾 Os gatinhos estão pesquisando o produto… (pode levar um minuto)"; $("ia-sources").textContent = "";
+          var prompt = [
+            "You write high-converting but compliant US-market sales page copy in English for dietary supplements and similar products sold through affiliate offers.",
+            "Product name: " + (name || "(unknown - identify it from the links)"),
+            "Producer / sales page URL: " + (s.produtor || "-"),
+            "Affiliate link: " + (s.afiliado || "-"),
+            "Research the real product (official site, label, ingredients, guarantee, support contact). Use only facts you can find. Never invent ingredients, doses, studies, prices, statistics or testimonials.",
+            "Compliance: structure/function language only (supports, nourishes, helps maintain). No claims to diagnose, treat, cure or prevent disease, no 'reverse', 'eliminate', 'cure'. Mark benefit claims with *. Keep the FDA disclaimer in the footer fields.",
+            "Formatting rules: lists are one item per line separated by \\n; columns inside a line are separated by ' | '. Use *word* to highlight one word in headlines and **text** for bold. Paragraph fields separate paragraphs with a blank line; a paragraph starting with '> ' is a pull quote.",
+            "Return ONLY a JSON object with these string keys (empty string when you have no real information):",
+            "produto, textoBotao (CTA, max 5 words), barraTopo, headline, subheadline, bulletsTopo (4 lines), notaTopo, provas (4 lines 'value | label', only real facts),",
+            "historiaChamada, historiaTitulo, historiaTexto (4-6 paragraphs about the problem, empathetic), mecanismoTitulo, mecanismoLead, mecanismo (3 lines 'title | text'),",
+            "produtoTitulo, produtoTexto, produtoBullets (4 lines), ingredientesTitulo, ingredientesLead, ingredientes (lines 'name | dose | %DV | function', blank dose or %DV when unknown), outrosIngredientes,",
+            "comoUsarTitulo, comoUsarLead, comoUsar (3 lines 'title | text'), linhaTempo (3 lines 'period | text', realistic), depoimentosTitulo, depoimentos (lines 'name | city | text' ONLY if published on the official page, otherwise empty),",
+            "comparativoColunas ('Product | Option B | Option C'), comparativo (4 lines 'criterion | product | B | C', no numbers you cannot support), ofertaTitulo, ofertaLead, garantiaDias (digits), garantiaTexto, suporte,",
+            "faq (7 lines 'question | answer', include safety/consult-your-doctor), finalTitulo, finalLead, rodape (FDA disclaimer, results-vary note, affiliate disclosure, copyright; paragraphs),",
+            "cHeadline, cSub, cBullets (3 lines), cBotao, cNota, cRodape (FDA disclaimer + affiliate disclosure), and sources (array of the URLs you used)."
+          ].join("\n");
+          var opts = { modelTier: "complex" }; if (web) opts.webSearch = true;
+          var btn = this;
+          sample.json(prompt, opts).then(function (v) {
+            if (!v || typeof v !== "object") throw new Error("resposta vazia");
+            var n = 0;
+            AI_KEYS.forEach(function (k) { if (typeof v[k] === "string" && $("f-" + k)) { $("f-" + k).value = v[k]; n++; } });
+            syncMirrors(true); render(); saveDraft();
+            var src = Array.isArray(v.sources) ? v.sources.filter(function (u) { return /^https:\/\//i.test(u); }) : [];
+            $("ia-status").textContent = "✅ " + n + " campos preenchidos. Revise tudo e troque as imagens, kits, preços, bônus e selos pelos do novo produto." + (v.depoimentos ? "" : " Nenhum depoimento oficial encontrado: a seção ficou escondida.");
+            var host = $("ia-sources"); host.textContent = "";
+            src.forEach(function (u) { var a = document.createElement("a"); a.href = u; a.textContent = u; a.target = "_blank"; a.rel = "noopener"; host.appendChild(a); });
+          }).catch(function (e) {
+            var code = e && e.code;
+            $("ia-status").textContent = code === "not_granted" ? "Permissão para usar o Claude não concedida." : code === "rate_limited" ? "Limite atingido. Tente de novo em alguns minutos." : "Não consegui gerar: " + (e && e.message || e);
+            if (code === "not_granted") $("ia-box").hidden = true;
+          }).then(function () { busy = false; btn.disabled = false; });
+        };
+      });
+    }, function () {});
+  }
+
+  /* ---------- servidor na Vercel: publicação direta ---------- */
+  function api(path, opts) {
+    opts = opts || {};
+    var h = { "Content-Type": "application/json", Authorization: "Bearer " + $("apikey-servidor").value.trim() };
+    return fetch(path, { method: opts.method || "GET", headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("Erro " + r.status)); return j; }); });
+  }
+  function needToken() { if ($("apikey-servidor").value.trim()) return false; toast("Informe o token do servidor em Configurações → Chaves de API"); return true; }
+  function pubStatus(t) { $("pub-status").textContent = t; }
+
+  $("pub-go").onclick = function () {
+    if (needToken()) return;
+    var s = getSettings(), sl = slugify(s.slug), target = radio("alvo") || "vercel";
+    if (!sl) { toast("Preencha o slug em Configurações"); return; }
+    var payload = { target: target, slug: sl, visib: s.visib, title: s.tituloSeo || $("f-produto").value, formato: s.formato };
+    if (target === "wordpress") {
+      payload.html = build("export", s.formato === "elementor" ? "elementor" : "wordpress");
+      payload.wp = { site: domain(s.dominio), user: s.wpUser, password: $("apikey-wordpress").value };
+      if (!payload.wp.site) { toast("Informe o site do WordPress em Configurações"); return; }
+    } else {
+      payload.html = build("export", "html");
+    }
+    var btn = this; btn.disabled = true; pubStatus("🐾 Publicando…");
+    api("/api/publish", { method: "POST", body: payload }).then(function (r) {
+      var host = $("pub-status"); host.textContent = "";
+      if (!r.url) { host.textContent = "✅ Salvo como rascunho (fora do ar)."; return; }
+      host.append("✅ " + (target === "wordpress" ? (r.updated ? "Página atualizada no WordPress: " : "Página criada no WordPress: ") : "No ar: "));
+      var a = document.createElement("a"); a.href = r.url; a.textContent = r.url; a.target = "_blank"; a.rel = "noopener"; host.appendChild(a);
+      loadServerPages();
+    }).catch(function (e) { pubStatus("❌ " + e.message); }).then(function () { btn.disabled = false; });
+  };
+  $("pub-del").onclick = function () {
+    if (needToken()) return;
+    var sl = slugify(getSettings().slug); if (!sl) return;
+    var b = this;
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Confirmar: tirar /" + sl + " do ar"; setTimeout(function () { b.dataset.armed = ""; b.textContent = "Tirar do ar (Vercel)"; }, 4000); return; }
+    b.dataset.armed = ""; b.textContent = "Tirar do ar (Vercel)";
+    api("/api/publish?slug=" + encodeURIComponent(sl), { method: "DELETE" }).then(function () { pubStatus("Página /" + sl + " tirada do ar."); loadServerPages(); }, function (e) { pubStatus("❌ " + e.message); });
+  };
+  function loadServerPages() {
+    if (!SERVER || !$("apikey-servidor").value.trim()) { $("no-ar-status").textContent = "Informe o token do servidor para ver a lista."; return; }
+    $("no-ar-status").textContent = "Carregando…";
+    api("/api/pages").then(function (r) {
+      $("no-ar-status").textContent = r.pages.length ? "" : "Nenhuma página publicada ainda.";
+      var host = $("no-ar-lista"); host.textContent = "";
+      r.pages.forEach(function (p) {
+        var row = document.createElement("div"); row.className = "proj";
+        var info = document.createElement("div"), b = document.createElement("b"), sm = document.createElement("small");
+        b.textContent = "/" + p.slug; sm.textContent = (p.kind === "drafts" ? "Rascunho" : "No ar") + " · " + new Date(p.updated).toLocaleString("pt-BR");
+        info.appendChild(b); info.appendChild(sm); row.appendChild(info);
+        if (p.url) { var a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; a.className = "btn sec"; a.textContent = "Abrir"; row.appendChild(a); }
+        host.appendChild(row);
+      });
+    }).catch(function (e) { $("no-ar-status").textContent = "❌ " + e.message; });
+  }
+  $("no-ar-load").onclick = loadServerPages;
+
+  if (/^https?:$/.test(location.protocol)) {
+    fetch("/api/health", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (h) {
+      if (!h || h.server !== "miau-pages") throw 0;
+      SERVER = true; $("srv-on").hidden = false; $("no-ar").hidden = false;
+      $("srv-status").textContent = h.tokenConfigured
+        ? "Servidor conectado ✔ " + (h.storage === "vercel-blob" ? "(páginas guardadas no Vercel Blob)" : "(modo local de teste)") + ". Publica na Vercel em " + location.origin + "/slug ou no seu WordPress."
+        : "Servidor conectado, mas falta configurar PUBLISH_TOKEN na Vercel.";
+      render(); if ($("apikey-servidor").value) loadServerPages();
+    }).catch(function () { $("srv-status").textContent = "Disponível quando a ferramenta é aberta pelo seu endereço na Vercel. Aqui, use Copiar ou Baixar."; });
+  } else { $("srv-status").textContent = "Disponível quando a ferramenta é aberta pelo seu endereço na Vercel."; }
+
+  loadDraft();
+  render();
+})();
+</script>
+
+<!-- ===================== GATINHOS 3D ===================== -->
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+const host = document.getElementById("cats");
+const hero = document.getElementById("hero");
+function start() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+  catch (e) { hero.classList.add("nogl"); return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 2, 0.1, 100);
+
+  scene.add(new THREE.HemisphereLight(0xfff4e6, 0xc9b8ff, 1.25));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.7);
+  sun.position.set(4, 9, 6); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 30 });
+  sun.shadow.radius = 4;
+  scene.add(sun);
+
+  const grad = new THREE.DataTexture(new Uint8Array([110, 110, 110, 255, 185, 185, 185, 255, 255, 255, 255, 255]), 3, 1, THREE.RGBAFormat);
+  grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
+  const toon = (c) => new THREE.MeshToonMaterial({ color: c, gradientMap: grad });
+
+  // tapete
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(5.4, 64), toon(0xffe6cf));
+  rug.rotation.x = -Math.PI / 2; rug.receiveShadow = true; scene.add(rug);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(4.6, 5.0, 64), toon(0xffc6a0));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.005; scene.add(ring);
+
+  function mesh(geo, mat) { const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; return m; }
+
+  function makeCat(o) {
+    const g = new THREE.Group();
+    const fur = toon(o.fur), belly = toon(o.belly), pink = toon(0xff8fab);
+    const dark = new THREE.MeshBasicMaterial({ color: 0x1b1424 }), white = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const body = new THREE.Group(); g.add(body);
+    const torso = mesh(new THREE.SphereGeometry(0.75, 32, 24), fur); torso.scale.set(1, 1.15, 0.95); torso.position.set(0, 0.85, 0); body.add(torso);
+    const chest = mesh(new THREE.SphereGeometry(0.5, 24, 16), belly); chest.scale.set(1, 1.2, 0.6); chest.position.set(0, 0.95, 0.46); body.add(chest);
+    for (const s of [-1, 1]) {
+      const hh = mesh(new THREE.SphereGeometry(0.42, 24, 16), fur); hh.scale.set(0.8, 0.75, 1.1); hh.position.set(0.5 * s, 0.36, -0.05); body.add(hh);
+      const foot = mesh(new THREE.SphereGeometry(0.18, 16, 12), belly); foot.scale.set(1, 0.6, 1.4); foot.position.set(0.5 * s, 0.1, 0.38); body.add(foot);
+    }
+    function leg(s) {
+      const p = new THREE.Group(); p.position.set(0.28 * s, 1.08, 0.42);
+      const l = mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.98, 16), fur); l.position.y = -0.49; p.add(l);
+      const paw = mesh(new THREE.SphereGeometry(0.17, 16, 12), belly); paw.scale.set(1, 0.7, 1.2); paw.position.set(0, -0.98, 0.05); p.add(paw);
+      g.add(p); return p;
+    }
+    const legL = leg(-1), legR = leg(1);
+    const head = new THREE.Group(); head.position.set(0, 1.95, 0.15); g.add(head);
+    const skull = mesh(new THREE.SphereGeometry(0.62, 32, 24), fur); skull.scale.set(1.12, 0.95, 1); head.add(skull);
+    for (const s of [-1, 1]) {
+      const m = mesh(new THREE.SphereGeometry(0.17, 16, 12), belly); m.position.set(0.12 * s, -0.17, 0.5); head.add(m);
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 16), new THREE.MeshBasicMaterial({ color: o.eye })); eye.scale.set(1, 1.1, 0.5); eye.position.set(0.25 * s, 0.07, 0.52); head.add(eye);
+      const pup = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), dark); pup.scale.set(0.5, 1.1, 0.4); pup.position.set(0.25 * s, 0.07, 0.585); head.add(pup);
+      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 8), white); hl.position.set(0.25 * s + 0.03, 0.12, 0.61); head.add(hl);
+      const ear = mesh(new THREE.ConeGeometry(0.23, 0.45, 20), fur); ear.position.set(0.37 * s, 0.5, -0.02); ear.rotation.z = -0.38 * s; head.add(ear);
+      const inner = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.28, 16), pink); inner.position.set(0.36 * s, 0.47, 0.08); inner.rotation.z = -0.38 * s; head.add(inner);
+      for (let i = 0; i < 3; i++) {
+        const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0.22 * s, -0.16 + i * 0.04, 0.6), new THREE.Vector3(0.62 * s, -0.12 + i * 0.09 - 0.06, 0.48)]);
+        head.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: o.whisker })));
+      }
+    }
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), pink); nose.scale.set(1.2, 0.8, 0.8); nose.position.set(0, -0.06, 0.62); head.add(nose);
+    const tail = new THREE.Group(); tail.position.set(0, 0.35, -0.62); g.add(tail);
+    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.15, 0.2, -0.45), new THREE.Vector3(0.45, 0.75, -0.55), new THREE.Vector3(0.55, 1.35, -0.3)]);
+    tail.add(mesh(new THREE.TubeGeometry(curve, 28, 0.09, 10), fur));
+    const tip = mesh(new THREE.SphereGeometry(0.1, 12, 10), o.tip ? toon(o.tip) : fur); tip.position.copy(curve.getPoint(1)); tail.add(tip);
+    scene.add(g);
+    return { g, body, head, legR, legL, tail, swipe: -10, phase: Math.random() * 6, blink: 2 + Math.random() * 3 };
+  }
+
+  const cats = [
+    makeCat({ fur: 0xffa45c, belly: 0xfff1e0, eye: 0x7ed957, whisker: 0x5a3a28, tip: 0xfff1e0 }),
+    makeCat({ fur: 0x9aa3b5, belly: 0xf3f4f8, eye: 0xffd23f, whisker: 0x3b4150 }),
+    makeCat({ fur: 0x2d2a36, belly: 0xffffff, eye: 0x6fd3ff, whisker: 0xffffff, tip: 0xffffff })
+  ];
+  const SPOTS = [[-2.7, 0.4], [0, -1.3], [2.7, 0.4]];
+  cats.forEach((c, i) => {
+    c.g.position.set(SPOTS[i][0], 0, SPOTS[i][1]);
+    c.g.lookAt(SPOTS[i][0] * -0.35, 0, 3.2);
+  });
+
+  // novelo de lã
+  const ball = new THREE.Group();
+  ball.add(mesh(new THREE.SphereGeometry(0.27, 24, 18), toon(0xff4d6d)));
+  for (let i = 0; i < 5; i++) {
+    const t = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.018, 6, 40), toon(0xd9294f));
+    t.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3); ball.add(t);
+  }
+  scene.add(ball);
+  const shadowBlob = new THREE.Mesh(new THREE.CircleGeometry(0.3, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.15 }));
+  shadowBlob.rotation.x = -Math.PI / 2; shadowBlob.position.y = 0.01; scene.add(shadowBlob);
+
+  const pawWorld = (c) => c.legR.localToWorld(new THREE.Vector3(0, -0.9, 0.35));
+  let flight = null, pendingTarget = null, clock = 0;
+  function launch(from, now) {
+    let to = pendingTarget != null && pendingTarget !== from ? pendingTarget : null;
+    pendingTarget = null;
+    if (to == null) { do { to = Math.floor(Math.random() * cats.length); } while (to === from); }
+    const a = pawWorld(cats[from]), b = pawWorld(cats[to]);
+    a.y += 0.25; b.y += 0.25;
+    flight = { from, to, a, b, t0: now, dur: 1.05 + Math.random() * 0.3, h: 1.6 + Math.random() * 0.9 };
+    cats[to].swipe = now + flight.dur - 0.2;
+  }
+
+  // clique em um gatinho
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+  renderer.domElement.addEventListener("click", (e) => {
+    const r = renderer.domElement.getBoundingClientRect();
+    mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(mouse, camera);
+    const hit = ray.intersectObjects(cats.map((c) => c.g), true)[0];
+    if (!hit) return;
+    const idx = cats.findIndex((c) => { let o = hit.object; while (o) { if (o === c.g) return true; o = o.parent; } return false; });
+    if (idx >= 0) { pendingTarget = idx; cats[idx].jump = clock; }
+  });
+
+  function resize() {
+    const w = host.clientWidth || 800, h = host.clientHeight || 300;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    const narrow = w < 640;
+    camera.fov = narrow ? 44 : 30;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let visible = true;
+  new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(host);
+
+  launch(0, 0);
+  let last = performance.now();
+  const tmp = new THREE.Vector3();
+  function frame(nowMs) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (nowMs - last) / 1000) * (reduce ? 0.35 : 1); last = nowMs;
+    if (!visible) return;
+    clock += dt; const t = clock;
+
+    const wide = host.clientWidth >= 640;
+    camera.position.set(Math.sin(t * 0.12) * 1.2 + (wide ? -1.6 : 0), 3.4, 10.8);
+    camera.lookAt(wide ? -1.9 : 0, 1.25, 0);
+
+    // novelo
+    if (flight) {
+      const u = Math.min(1, (t - flight.t0) / flight.dur);
+      ball.position.lerpVectors(flight.a, flight.b, u);
+      ball.position.y += 4 * flight.h * u * (1 - u);
+      ball.rotation.x += dt * 9; ball.rotation.z += dt * 5;
+      if (u >= 1) { const nf = flight.to; flight = null; setTimeout(() => launch(nf, clock), 120); }
+    }
+    shadowBlob.position.x = ball.position.x; shadowBlob.position.z = ball.position.z;
+    const sc = Math.max(0.4, 1 - ball.position.y / 4); shadowBlob.scale.set(sc, sc, sc);
+
+    cats.forEach((c, i) => {
+      // patinha batendo no novelo
+      const k = (t - c.swipe) / 0.55;
+      c.legR.rotation.x = k > 0 && k < 1 ? -Math.sin(k * Math.PI) * 1.25 : c.legR.rotation.x * 0.85;
+      c.legL.rotation.x = Math.sin(t * 1.3 + c.phase) * 0.04;
+      // respiração e pulinho quando clicado
+      const br = 1 + Math.sin(t * 2.2 + c.phase) * 0.018;
+      c.body.scale.set(1, br, 1);
+      const j = c.jump != null ? (t - c.jump) / 0.6 : 2;
+      c.g.position.y = j >= 0 && j < 1 ? Math.sin(j * Math.PI) * 0.6 : 0;
+      // rabo
+      c.tail.rotation.z = Math.sin(t * 2.4 + c.phase) * 0.45;
+      c.tail.rotation.y = Math.sin(t * 1.3 + c.phase) * 0.25;
+      // cabeça acompanha o novelo
+      tmp.copy(ball.position); c.g.worldToLocal(tmp); tmp.sub(c.head.position);
+      const yaw = THREE.MathUtils.clamp(Math.atan2(tmp.x, tmp.z), -0.9, 0.9);
+      const pitch = THREE.MathUtils.clamp(-Math.atan2(tmp.y, Math.hypot(tmp.x, tmp.z)), -0.55, 0.35);
+      c.head.rotation.y += (yaw - c.head.rotation.y) * Math.min(1, dt * 8);
+      c.head.rotation.x += (pitch - c.head.rotation.x) * Math.min(1, dt * 8);
+      c.head.rotation.z = Math.sin(t * 0.9 + c.phase) * 0.06;
+      // piscar
+      c.blink -= dt;
+      const eyesScale = c.blink < 0.12 && c.blink > 0 ? 0.15 : 1;
+      if (c.blink <= 0) c.blink = 2 + Math.random() * 4;
+      c.head.children.forEach((m) => { if (m.material && m.material.isMeshBasicMaterial && m.geometry.parameters && m.geometry.parameters.radius <= 0.13) m.scale.y = (m.userData.sy || (m.userData.sy = m.scale.y)) * eyesScale; });
+    });
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+try { start(); } catch (e) { hero.classList.add("nogl"); console.error(e); }
+</script>
+
+<script>setTimeout(function(){if(!document.querySelector("#cats canvas"))document.getElementById("hero").classList.add("nogl")},8000);</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
