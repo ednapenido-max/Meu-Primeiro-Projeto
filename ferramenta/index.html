@@ -261,8 +261,9 @@ textarea#codigo{min-height:220px;font-family:ui-monospace,Menlo,monospace;font-s
           <label class="f"><span>WordPress – usuário</span><input type="text" id="s-wpUser" autocomplete="off"></label>
           <label class="f"><span>WordPress – senha de aplicativo</span><input type="password" id="apikey-wordpress" autocomplete="off"></label>
         </div>
+        <label class="f"><span>Token do servidor (Vercel)</span><input type="password" id="apikey-servidor" autocomplete="off"><small>O mesmo valor da variável PUBLISH_TOKEN configurada na Vercel.</small></label>
         <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="s-lembrarChaves"> <span style="margin:0">Lembrar as chaves neste navegador</span></label>
-        <p class="note">As chaves nunca são salvas nos projetos nem incluídas no HTML. Dentro do Claude a ferramenta não consegue se conectar a sites externos, então a <b>publicação automática pela API ainda não funciona aqui</b>: use “Copiar” ou “Baixar” e cole no WordPress/Elementor ou na Hostinger. As chaves ficam prontas para a versão com servidor.</p>
+        <p class="note">As chaves nunca são salvas nos projetos nem incluídas no HTML. A <b>publicação direta</b> funciona quando a ferramenta é aberta pelo seu endereço na Vercel: publica na própria Vercel ou no WordPress (site = “Site onde vai postar”). Dentro do Claude, use “Copiar” ou “Baixar”. A chave da Hostinger fica guardada, mas a API da Hostinger não permite enviar páginas para a hospedagem.</p>
       </div>
     </section>
 
@@ -279,6 +280,21 @@ textarea#codigo{min-height:220px;font-family:ui-monospace,Menlo,monospace;font-s
         <div class="status" id="exp-status" aria-live="polite"></div>
         <div id="passos"></div>
       </div>
+      <div class="box" id="direto">
+        <h2>⚡ Publicar direto</h2>
+        <p class="desc" id="srv-status">Verificando o servidor…</p>
+        <div id="srv-on" hidden>
+          <div class="radios">
+            <label><input type="radio" name="alvo" id="alvo-vercel" value="vercel" checked> Vercel (este servidor)</label>
+            <label><input type="radio" name="alvo" id="alvo-wp" value="wordpress"> WordPress</label>
+          </div>
+          <div class="btns">
+            <button class="btn" type="button" id="pub-go">🚀 Publicar agora</button>
+            <button class="btn sec" type="button" id="pub-del">Tirar do ar (Vercel)</button>
+          </div>
+          <div class="status" id="pub-status" aria-live="polite"></div>
+        </div>
+      </div>
       <div class="box">
         <h2>🧾 Código gerado</h2>
         <textarea id="codigo" readonly spellcheck="false" aria-label="Código HTML gerado"></textarea>
@@ -293,6 +309,12 @@ textarea#codigo{min-height:220px;font-family:ui-monospace,Menlo,monospace;font-s
         <div class="btns"><button class="btn" type="button" id="salvar">💾 Salvar projeto atual</button></div>
         <div class="status" id="proj-status" aria-live="polite"></div>
         <div id="lista"></div>
+      </div>
+      <div class="box" id="no-ar" hidden>
+        <h2>🌍 No ar na Vercel</h2>
+        <div class="btns"><button class="btn sec" type="button" id="no-ar-load">Atualizar lista</button></div>
+        <div class="status" id="no-ar-status" aria-live="polite"></div>
+        <div id="no-ar-lista"></div>
       </div>
     </section>
   </div>
@@ -441,7 +463,8 @@ textarea#codigo{min-height:220px;font-family:ui-monospace,Menlo,monospace;font-s
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("on"); }, 2600); }
   function slugify(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80); }
   function domain(s) { s = String(s || "").trim(); if (!s) return ""; if (!/^https?:\/\//i.test(s)) s = "https://" + s; return s.replace(/\/+$/, ""); }
-  function finalUrl(s) { var dm = domain(s.dominio), sl = slugify(s.slug); if (!dm) return ""; return dm + "/" + (sl ? sl + "/" : ""); }
+  var SERVER = false;
+  function finalUrl(s) { var dm = domain(s.dominio) || (SERVER ? location.origin : ""), sl = slugify(s.slug); if (!dm) return ""; return dm + "/" + (sl ? sl + "/" : ""); }
   function dest(s, model) {
     var which = model === "cookies" ? s.destCookies : s.destRobusta;
     var a = s.afiliado.trim(), p = s.produtor.trim();
@@ -481,8 +504,9 @@ textarea#codigo{min-height:220px;font-family:ui-monospace,Menlo,monospace;font-s
   }
 
   /* ---------- geração do HTML ---------- */
-  function build(mode) {
+  function build(mode, fmt) {
     var d = getData(), s = getSettings(), model = s.modelo;
+    if (fmt) s.formato = fmt;
     var out = L.models[model](d, { dest: dest(s, model), img: mode === "preview" ? localImg : function (u) { return String(u || "").trim(); } });
     var title = s.tituloSeo || d.produto || "Page";
     var robots = s.visib === "publico" ? "index, follow" : "noindex, nofollow";
@@ -566,14 +590,14 @@ textarea#codigo{min-height:220px;font-family:ui-monospace,Menlo,monospace;font-s
   function saveDraft() {
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ data: getData(), settings: getSettings() })); } catch (e) {}
     try {
-      if ($("s-lembrarChaves").checked) localStorage.setItem(KEYS_KEY, JSON.stringify({ g: $("apikey-googleads").value, h: $("apikey-hostinger").value, w: $("apikey-wordpress").value }));
+      if ($("s-lembrarChaves").checked) localStorage.setItem(KEYS_KEY, JSON.stringify({ g: $("apikey-googleads").value, h: $("apikey-hostinger").value, w: $("apikey-wordpress").value, s: $("apikey-servidor").value }));
       else localStorage.removeItem(KEYS_KEY);
     } catch (e) {}
   }
   function loadDraft() {
     setAll(D, DEF_SETTINGS);
     try { var r = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); if (r) setAll(r.data, r.settings); } catch (e) {}
-    try { var k = JSON.parse(localStorage.getItem(KEYS_KEY) || "null"); if (k) { $("apikey-googleads").value = k.g || ""; $("apikey-hostinger").value = k.h || ""; $("apikey-wordpress").value = k.w || ""; $("s-lembrarChaves").checked = true; } } catch (e) {}
+    try { var k = JSON.parse(localStorage.getItem(KEYS_KEY) || "null"); if (k) { $("apikey-googleads").value = k.g || ""; $("apikey-hostinger").value = k.h || ""; $("apikey-wordpress").value = k.w || ""; $("apikey-servidor").value = k.s || ""; $("s-lembrarChaves").checked = true; } } catch (e) {}
   }
 
   /* ---------- eventos ---------- */
@@ -726,6 +750,74 @@ textarea#codigo{min-height:220px;font-family:ui-monospace,Menlo,monospace;font-s
       });
     }, function () {});
   }
+
+  /* ---------- servidor na Vercel: publicação direta ---------- */
+  function api(path, opts) {
+    opts = opts || {};
+    var h = { "Content-Type": "application/json", Authorization: "Bearer " + $("apikey-servidor").value.trim() };
+    return fetch(path, { method: opts.method || "GET", headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("Erro " + r.status)); return j; }); });
+  }
+  function needToken() { if ($("apikey-servidor").value.trim()) return false; toast("Informe o token do servidor em Configurações → Chaves de API"); return true; }
+  function pubStatus(t) { $("pub-status").textContent = t; }
+
+  $("pub-go").onclick = function () {
+    if (needToken()) return;
+    var s = getSettings(), sl = slugify(s.slug), target = radio("alvo") || "vercel";
+    if (!sl) { toast("Preencha o slug em Configurações"); return; }
+    var payload = { target: target, slug: sl, visib: s.visib, title: s.tituloSeo || $("f-produto").value, formato: s.formato };
+    if (target === "wordpress") {
+      payload.html = build("export", s.formato === "elementor" ? "elementor" : "wordpress");
+      payload.wp = { site: domain(s.dominio), user: s.wpUser, password: $("apikey-wordpress").value };
+      if (!payload.wp.site) { toast("Informe o site do WordPress em Configurações"); return; }
+    } else {
+      payload.html = build("export", "html");
+    }
+    var btn = this; btn.disabled = true; pubStatus("🐾 Publicando…");
+    api("/api/publish", { method: "POST", body: payload }).then(function (r) {
+      var host = $("pub-status"); host.textContent = "";
+      if (!r.url) { host.textContent = "✅ Salvo como rascunho (fora do ar)."; return; }
+      host.append("✅ " + (target === "wordpress" ? (r.updated ? "Página atualizada no WordPress: " : "Página criada no WordPress: ") : "No ar: "));
+      var a = document.createElement("a"); a.href = r.url; a.textContent = r.url; a.target = "_blank"; a.rel = "noopener"; host.appendChild(a);
+      loadServerPages();
+    }).catch(function (e) { pubStatus("❌ " + e.message); }).then(function () { btn.disabled = false; });
+  };
+  $("pub-del").onclick = function () {
+    if (needToken()) return;
+    var sl = slugify(getSettings().slug); if (!sl) return;
+    var b = this;
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Confirmar: tirar /" + sl + " do ar"; setTimeout(function () { b.dataset.armed = ""; b.textContent = "Tirar do ar (Vercel)"; }, 4000); return; }
+    b.dataset.armed = ""; b.textContent = "Tirar do ar (Vercel)";
+    api("/api/publish?slug=" + encodeURIComponent(sl), { method: "DELETE" }).then(function () { pubStatus("Página /" + sl + " tirada do ar."); loadServerPages(); }, function (e) { pubStatus("❌ " + e.message); });
+  };
+  function loadServerPages() {
+    if (!SERVER || !$("apikey-servidor").value.trim()) { $("no-ar-status").textContent = "Informe o token do servidor para ver a lista."; return; }
+    $("no-ar-status").textContent = "Carregando…";
+    api("/api/pages").then(function (r) {
+      $("no-ar-status").textContent = r.pages.length ? "" : "Nenhuma página publicada ainda.";
+      var host = $("no-ar-lista"); host.textContent = "";
+      r.pages.forEach(function (p) {
+        var row = document.createElement("div"); row.className = "proj";
+        var info = document.createElement("div"), b = document.createElement("b"), sm = document.createElement("small");
+        b.textContent = "/" + p.slug; sm.textContent = (p.kind === "drafts" ? "Rascunho" : "No ar") + " · " + new Date(p.updated).toLocaleString("pt-BR");
+        info.appendChild(b); info.appendChild(sm); row.appendChild(info);
+        if (p.url) { var a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; a.className = "btn sec"; a.textContent = "Abrir"; row.appendChild(a); }
+        host.appendChild(row);
+      });
+    }).catch(function (e) { $("no-ar-status").textContent = "❌ " + e.message; });
+  }
+  $("no-ar-load").onclick = loadServerPages;
+
+  if (/^https?:$/.test(location.protocol)) {
+    fetch("/api/health", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (h) {
+      if (!h || h.server !== "miau-pages") throw 0;
+      SERVER = true; $("srv-on").hidden = false; $("no-ar").hidden = false;
+      $("srv-status").textContent = h.tokenConfigured
+        ? "Servidor conectado ✔ " + (h.storage === "vercel-blob" ? "(páginas guardadas no Vercel Blob)" : "(modo local de teste)") + ". Publica na Vercel em " + location.origin + "/slug ou no seu WordPress."
+        : "Servidor conectado, mas falta configurar PUBLISH_TOKEN na Vercel.";
+      render(); if ($("apikey-servidor").value) loadServerPages();
+    }).catch(function () { $("srv-status").textContent = "Disponível quando a ferramenta é aberta pelo seu endereço na Vercel. Aqui, use Copiar ou Baixar."; });
+  } else { $("srv-status").textContent = "Disponível quando a ferramenta é aberta pelo seu endereço na Vercel."; }
 
   loadDraft();
   render();

@@ -11,4 +11,4 @@ Fluxo: 1. Modelo → 2. Links (afiliado e/ou produtor/TSL, IA opcional) → 3. C
 tag do Google, scripts de rastreamento, chaves de API) → 5. Publicar (copiar/baixar + passo a passo).
 
 O CSS gerado fica escopado em `.lpx`, para colar no WordPress/Elementor sem conflito com o tema.
-Publicação automática por API (Hostinger/WordPress) ainda não roda dentro do Claude: o artefato não acessa sites externos.
+Publicação direta (Vercel ou WordPress) funciona quando a ferramenta roda no servidor da Vercel: veja o README da raiz. Dentro do Claude, use Copiar/Baixar.
