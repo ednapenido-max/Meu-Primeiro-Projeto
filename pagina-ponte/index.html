@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rosedil – Hair Support Supplement</title>
+<meta name="claude:search" content="Lightweight single-screen bridge page for Rosedil, a hair-support supplement. A white card on dark green shows the product photo, three benefits, a yellow call-to-action button and a cookie notice. Also known as a presell or click-through page.">
 <meta name="description" content="Rosedil: a daily hair-support supplement with Biotin, Vitamins C, B3, B5, B6, Zinc and Horsetail. Made in the USA. 60-day money-back guarantee.">
 <meta name="robots" content="noindex">
 <style>
@@ -93,12 +94,12 @@ var CONFIG = {
   go.rel = "noopener";
 
   // Cookie notice (first-party attribution cookie, stored only with consent)
-  var ck = document.getElementById('ck'), choice = localStorage.getItem('ros_ck');
+  var ck = document.getElementById('ck'), choice = null; try{ choice = localStorage.getItem('ros_ck'); }catch(e){}
   function save(){ if(Object.keys(keep).length) setCookie(CONFIG.cookieName, JSON.stringify(keep), CONFIG.cookieDays); }
   if(choice==='yes') save();
   else if(!choice) ck.style.display='flex';
-  document.getElementById('ck-ok').onclick=function(){ localStorage.setItem('ros_ck','yes'); save(); ck.style.display='none'; };
-  document.getElementById('ck-no').onclick=function(){ localStorage.setItem('ros_ck','no'); ck.style.display='none'; };
+  document.getElementById('ck-ok').onclick=function(){ try{localStorage.setItem('ros_ck','yes');}catch(e){} save(); ck.style.display='none'; };
+  document.getElementById('ck-no').onclick=function(){ try{localStorage.setItem('ros_ck','no');}catch(e){} ck.style.display='none'; };
 
   // Optional automatic continue (visible countdown + cancel by staying on the page)
   var s = CONFIG.autoRedirectSeconds, c = document.getElementById('count');
