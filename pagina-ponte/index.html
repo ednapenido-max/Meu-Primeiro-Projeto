@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosedil – Hair Support Supplement</title>
+<meta name="description" content="Rosedil: a daily hair-support supplement with Biotin, Vitamins C, B3, B5, B6, Zinc and Horsetail. Made in the USA. 60-day money-back guarantee.">
+<meta name="robots" content="noindex">
+<style>
+:root{--g9:#0f2a20;--g7:#24513f;--gold:#c9a24b;--cta:#f2b705;--cta-d:#d99f00;--ink:#1c2420;--muted:#5b6862}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--g9),var(--g7));min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;line-height:1.55}
+.card{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:28px 24px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.brand{font-family:Georgia,"Times New Roman",serif;letter-spacing:.2em;font-weight:700;color:var(--g9);font-size:15px;margin-bottom:6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;color:var(--g9);margin-bottom:10px}
+.sub{color:var(--muted);font-size:16px;margin-bottom:14px}
+.card img.prod{width:260px;max-width:70%;height:auto;margin:0 auto 6px}
+ul{list-style:none;text-align:left;margin:10px auto 20px;max-width:340px}
+li{padding-left:26px;position:relative;margin-bottom:7px;font-size:16px}
+li::before{content:"✓";position:absolute;left:0;color:#2f7d4f;font-weight:800}
+.btn{display:block;background:var(--cta);color:#1a1a1a;font-weight:800;font-size:19px;text-decoration:none;padding:17px 20px;border-radius:12px;box-shadow:0 5px 0 var(--cta-d)}
+.btn:active{transform:translateY(2px);box-shadow:0 3px 0 var(--cta-d)}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+#count{font-size:14px;color:var(--muted);margin-top:10px;min-height:20px}
+.badges{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.badges img{width:46px;height:46px}
+.fine{max-width:460px;color:#b9cbbf;font-size:12px;text-align:center;margin-top:18px;line-height:1.5}
+.fine a{color:#e3ece6}
+#ck{position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;background:#fff;border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink);box-shadow:0 8px 30px rgba(0,0,0,.4);display:none;gap:12px;align-items:center;z-index:10}
+#ck button{background:var(--g9);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;flex:0 0 auto}
+#ck button.ghost{background:#e6ebe7;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<main class="card">
+  <div class="brand">ROSEDIL</div>
+  <h1>Nourish your hair from the inside out.*</h1>
+  <p class="sub">A daily hair-support supplement with Biotin, Vitamins C, B3, B5, B6, Zinc and Horsetail.</p>
+  <img class="prod" src="assets/produto.webp" width="260" height="260" alt="Rosedil bottles">
+  <ul>
+    <li>2 capsules a day, with a meal</li>
+    <li>Made in the USA, FDA-registered facility</li>
+    <li>60-day money-back guarantee</li>
+  </ul>
+  <a id="go" class="btn" href="#">See Rosedil Offers →</a>
+  <p id="count" aria-live="polite"></p>
+  <p class="note">You'll continue to the official Rosedil website.</p>
+  <div class="badges">
+    <img src="assets/gmp.webp" width="46" height="46" alt="GMP">
+    <img src="assets/fda.webp" width="46" height="46" alt="FDA registered facility">
+    <img src="assets/usa.webp" width="46" height="46" alt="Made in the USA">
+    <img src="assets/gmo.webp" width="46" height="46" alt="Non-GMO">
+  </div>
+</main>
+
+<p class="fine">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease. Individual results vary.<br>
+<b>Disclosure:</b> this page may link to the Rosedil website through an affiliate link; we may earn a commission if you buy, at no extra cost to you.</p>
+
+<div id="ck" role="dialog" aria-label="Cookie notice">
+  <span>We use a cookie to remember which link brought you here, so the right page and offer open next. Nothing else is stored.</span>
+  <button id="ck-ok">OK</button><button id="ck-no" class="ghost">No</button>
+</div>
+
+<script>
+/* ===== CONFIG (the future tool will fill these fields) ===== */
+var CONFIG = {
+  destination: "https://myrosedil.com/home/?pe_vid=bd15bd2f-4bd5-435f-b86d-ff317712adcc",
+  autoRedirectSeconds: 0,   // 0 = visitor must click the button. Set e.g. 8 to continue automatically.
+  cookieName: "ros_src",
+  cookieDays: 30,
+  passParams: ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","sub1","sub2","sub3"]
+};
+/* =========================================================== */
+(function(){
+  var qs = new URLSearchParams(location.search), keep = {};
+  CONFIG.passParams.forEach(function(k){ if(qs.get(k)) keep[k]=qs.get(k); });
+
+  // Build destination URL, forwarding tracking parameters
+  function dest(){
+    var u = new URL(CONFIG.destination);
+    for (var k in keep) if(!u.searchParams.has(k)) u.searchParams.set(k, keep[k]);
+    return u.toString();
+  }
+  function getCookie(n){ var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)'); return m?decodeURIComponent(m[1]):null; }
+  function setCookie(n,v,d){ document.cookie=n+"="+encodeURIComponent(v)+";max-age="+(d*86400)+";path=/;SameSite=Lax;Secure"; }
+
+  // Recover params from a previous visit if none in this URL
+  if(!Object.keys(keep).length){ try{ var old=JSON.parse(getCookie(CONFIG.cookieName)||"null"); if(old) keep=old; }catch(e){} }
+
+  var go = document.getElementById('go');
+  go.href = dest();
+  go.rel = "noopener";
+
+  // Cookie notice (first-party attribution cookie, stored only with consent)
+  var ck = document.getElementById('ck'), choice = localStorage.getItem('ros_ck');
+  function save(){ if(Object.keys(keep).length) setCookie(CONFIG.cookieName, JSON.stringify(keep), CONFIG.cookieDays); }
+  if(choice==='yes') save();
+  else if(!choice) ck.style.display='flex';
+  document.getElementById('ck-ok').onclick=function(){ localStorage.setItem('ros_ck','yes'); save(); ck.style.display='none'; };
+  document.getElementById('ck-no').onclick=function(){ localStorage.setItem('ros_ck','no'); ck.style.display='none'; };
+
+  // Optional automatic continue (visible countdown + cancel by staying on the page)
+  var s = CONFIG.autoRedirectSeconds, c = document.getElementById('count');
+  if(s>0){
+    (function tick(){
+      if(s<=0){ location.href = dest(); return; }
+      c.textContent = "Continuing to the official website in "+s+"s…";
+      s--; setTimeout(tick,1000);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
